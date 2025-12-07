@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things الموسم الخامس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0c0c0c;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        /* شريط التنقل العلوي */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e50914;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-left: 10px;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: #f0f0f0;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .menu-toggle:hover {
+            color: #e50914;
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: #111;
+            padding: 80px 20px 20px;
+            transition: right 0.4s ease;
+            z-index: 999;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul li a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-size: 20px;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #e50914;
+            color: #fff;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            padding: 100px 20px 40px;
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* عرض المسلسل */
+        .series-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .series-poster {
+            flex: 0 0 300px;
+        }
+
+        .series-poster img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            transition: transform 0.3s;
+        }
+
+        .series-poster img:hover {
+            transform: scale(1.03);
+        }
+
+        .series-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .series-details h2 {
+            font-size: 32px;
+            color: #e50914;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .series-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            background-color: #222;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #ddd;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        /* قائمة الحلقات */
+        .episodes-section {
+            background-color: #111;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .episodes-section h3 {
+            font-size: 28px;
+            color: #e50914;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .episodes-section h3 i {
+            margin-left: 10px;
+        }
+
+        .episodes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .episode {
+            background-color: #222;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .episode:hover {
+            background-color: #333;
+            transform: translateY(-5px);
+        }
+
+        .episode-number {
+            background-color: #e50914;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .episode-title {
+            padding: 15px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* مشغل الفيديو */
+        .video-player {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .video-player.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .video-container {
+            width: 90%;
+            max-width: 1000px;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .close-video {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .close-video:hover {
+            background: #e50914;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .series-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .series-poster {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .episodes-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .sidebar {
+                width: 250px;
+                right: -250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .top-nav {
+                padding: 15px;
+            }
+            
+            .main-content {
+                padding: 100px 15px 30px;
+            }
+            
+            .episodes-container {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="top-nav">
+        <a href="#" class="logo">
+            <i class="fas fa-film"></i>
+            عالم المسلسلات
+        </a>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- القائمة الجانبية -->
+    <div class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="#" id="homeLink"><i class="fas fa-home"></i> الصفحة الرئيسية</a></li>
+            <li><a href="#"><i class="fas fa-fire"></i> الأكثر مشاهدة</a></li>
+            <li><a href="#"><i class="fas fa-star"></i> المسلسلات المفضلة</a></li>
+            <li><a href="#"><i class="fas fa-history"></i> سجل المشاهدة</a></li>
+            <li><a href="#"><i class="fas fa-search"></i> البحث</a></li>
+            <li><a href="#"><i class="fas fa-user"></i> الملف الشخصي</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+        </ul>
+    </div>
+    
+    <!-- طبقة التعتيم -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <main class="main-content">
+            <div class="hero">
+                <h1>Stranger Things - الموسم الخامس</h1>
+                <p>العودة إلى هوكينز لموسم مليء بالإثارة والألغاز والخوارق. الموسم الأخير من الظاهرة العالمية التي أسرت قلوب الملايين.</p>
+            </div>
+
+            <!-- عرض المسلسل -->
+            <div class="series-container" id="seriesSection">
+                <div class="series-poster">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Stranger Things الموسم الخامس" id="seriesImage">
+                </div>
+                <div class="series-details">
+                    <h2>Stranger Things الموسم الخامس</h2>
+                    <div class="series-info">
+                        <span class="info-item">2024</span>
+                        <span class="info-item">خيال علمي، رعب</span>
+                        <span class="info-item">+16</span>
+                        <span class="info-item">8.7/10 ⭐</span>
+                        <span class="info-item">الموسم الخامس</span>
+                    </div>
+                    <p class="description">
+                        مع عودة فيكنا والوحوش من العالم المقلوب، يواجه أبطالنا في هوكينز أكبر تحدٍ على الإطلاق. الموسم الخامس والأخير من المسلسل الحائز على جوائز، حيث يجب على مايك، إيلفن، داستن، لوكاس، وماكس مواجهة مصيرهم النهائي. هل سيتمكنون من إغلاق البوابات إلى العالم المقلوب للأبد؟ أم أن هوكينز ستسقط أخيرًا في براثن الظلام؟
+                    </p>
+                    <div class="episodes-section">
+                        <h3><i class="fas fa-play-circle"></i> الحلقات</h3>
+                        <div class="episodes-container" id="episodesContainer">
+                            <!-- سيتم إضافة الحلقات عبر JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- مشغل الفيديو -->
+    <div class="video-player" id="videoPlayer">
+        <div class="video-container">
+            <button class="close-video" id="closeVideo">
+                <i class="fas fa-times"></i>
+            </button>
+            <video id="videoElement" controls>
+                <!-- سيتم تغيير مصدر الفيديو ديناميكياً -->
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const homeLink = document.getElementById('homeLink');
+        const seriesSection = document.getElementById('seriesSection');
+        const episodesContainer = document.getElementById('episodesContainer');
+        const seriesImage = document.getElementById('seriesImage');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const videoElement = document.getElementById('videoElement');
+        const closeVideo = document.getElementById('closeVideo');
+
+        // فتح وإغلاق القائمة الجانبية
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // الرجوع إلى الصفحة الرئيسية
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            
+            // التمرير إلى قسم المسلسل
+            seriesSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // تغيير صورة المسلسل إلى صورة Stranger Things الموسم الخامس
+            seriesImage.src = "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80";
+            seriesImage.alt = "Stranger Things الموسم الخامس";
+            
+            // إعادة إنشاء قائمة الحلقات
+            createEpisodes();
+        });
+
+        // 📁 قائمة الفيديوهات بناءً على أسماء ملفاتك
+        const videoFiles = [
+            'video/video_my1.mp4.mp4',    // الحلقة 1
+            'video/video_my2.mp4.mp4',    // الحلقة 2
+            'video/video_my3.mp4.mp4',    // الحلقة 3
+            'video/video_my4.mp4.mp4',    // الحلقة 4
+            // يمكنك إضافة المزيد هنا إذا عندك
+            'video_my5.mp4',    // الحلقة 5 (إذا عندك)
+            'video_my6.mp4',    // الحلقة 6 (إذا عندك)
+            'video_my7.mp4',    // الحلقة 7 (إذا عندك)
+            'video_my8.mp4',    // الحلقة 8 (إذا عندك)
+            'video_my9.mp4',    // الحلقة 9 (إذا عندك)
+            'video_my10.mp4'    // الحلقة 10 (إذا عندك)
+        ];
+
+        // إنشاء قائمة الحلقات مع ربط الفيديوهات
+        function createEpisodes() {
+            episodesContainer.innerHTML = '';
+            
+            // عدد الحلقات الكلي
+            const totalEpisodes = 10;
+            
+            for (let i = 1; i <= totalEpisodes; i++) {
+                const episode = document.createElement('div');
+                episode.className = 'episode';
+                episode.innerHTML = `
+                    <div class="episode-number">${i}</div>
+                    <div class="episode-title">الحلقة ${i}</div>
+                `;
+                
+                // عند النقر على الحلقة، يتم تشغيل الفيديو المناسب
+                episode.addEventListener('click', () => {
+                    // تحديد رقم الحلقة (0-9 للمصفوفة)
+                    const videoIndex = i - 1;
+                    
+                    // إذا كان هناك فيديو للحلقة
+                    if (videoIndex < videoFiles.length) {
+                        // تغيير مصدر الفيديو إلى الفيديو المناسب
+                        videoElement.src = videoFiles[videoIndex];
+                        videoElement.load();
+                        videoPlayer.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                        
+                        // بدء التشغيل تلقائياً
+                        setTimeout(() => {
+                            videoElement.play().catch(e => {
+                                console.log("التشغيل التلقائي ممنوع:", e);
+                            });
+                        }, 500);
+                    } else {
+                        alert(`الحلقة ${i} - قريباً ستكون متاحة!`);
+                    }
+                });
+                
+                episodesContainer.appendChild(episode);
+            }
+        }
+
+        // عند النقر على صورة المسلسل، يتم إنشاء قائمة الحلقات
+        seriesImage.addEventListener('click', () => {
+            createEpisodes();
+            
+            // التمرير إلى قسم الحلقات
+            document.querySelector('.episodes-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // إغلاق مشغل الفيديو
+        closeVideo.addEventListener('click', () => {
+            videoPlayer.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            videoElement.pause();
+            videoElement.src = ''; // إفراغ مصدر الفيديو
+        });
+
+        // إغلاق مشغل الفيديو عند النقر خارج الصندوق
+        videoPlayer.addEventListener('click', (e) => {
+            if (e.target === videoPlayer) {
+                videoPlayer.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                videoElement.pause();
+                videoElement.src = ''; // إفراغ مصدر الفيديو
+            }
+        });
+
+        // تهيئة الحلقات عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            createEpisodes();
+        });
+    </script>
+</body>
+</html>
